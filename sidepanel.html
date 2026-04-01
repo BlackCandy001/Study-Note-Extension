@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Study Note Sidebar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-container">
+    <header>
+      <div class="logo">
+        <span class="icon">📝</span>
+        <h1>Study Notes</h1>
+      </div>
+      <div class="header-actions">
+        <button id="settings-btn" title="Settings">⚙️</button>
+        <button id="add-group-btn" title="Add Group">📁+</button>
+        <div class="export-dropdown">
+          <button id="export-main-btn">Export</button>
+          <div class="dropdown-content">
+            <button id="export-json">
+              <span class="export-icon">{}</span>
+              <div class="export-text">
+                <strong>Data (JSON)</strong>
+                <span>Developer format</span>
+              </div>
+            </button>
+            <button id="export-txt">
+              <span class="export-icon">T</span>
+              <div class="export-text">
+                <strong>Plain Text</strong>
+                <span>Simple .txt file</span>
+              </div>
+            </button>
+            <button id="export-pdf">
+              <span class="export-icon pdf">P</span>
+              <div class="export-text">
+                <strong>PDF Document</strong>
+                <span>For printing</span>
+              </div>
+            </button>
+            <button id="export-docx">
+              <span class="export-icon docx">W</span>
+              <div class="export-text">
+                <strong>MS Word</strong>
+                <span>Rich .docx file</span>
+              </div>
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div id="view-main" class="view active">
+      <main id="groups-container">
+        <!-- Groups and notes will be rendered here -->
+      </main>
+    </div>
+
+    <div id="view-settings" class="view">
+      <div class="settings-content">
+        <h2>Settings</h2>
+        
+        <div class="settings-section">
+          <h3>Appearance</h3>
+          <div class="setting-item">
+            <div class="item-label">
+              <strong>Theme Mode</strong>
+              <span>Switch between light and dark</span>
+            </div>
+            <button id="theme-toggle-btn" class="toggle-btn">
+              <span class="icon-theme"></span>
+              <span class="text-theme"></span>
+            </button>
+          </div>
+        </div>
+
+        <div class="settings-section">
+          <h3>Personalization</h3>
+          <div class="setting-item">
+            <div class="item-label">
+              <strong>Custom Palette</strong>
+              <span>Choose your 3 highlight colors</span>
+            </div>
+            <div class="color-palette-inputs">
+              <div class="color-input-wrapper">
+                <input type="color" id="color-1" title="Color 1">
+                <div class="color-preview" id="preview-1"></div>
+              </div>
+              <div class="color-input-wrapper">
+                <input type="color" id="color-2" title="Color 2">
+                <div class="color-preview" id="preview-2"></div>
+              </div>
+              <div class="color-input-wrapper">
+                <input type="color" id="color-3" title="Color 3">
+                <div class="color-preview" id="preview-3"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Centralized Action Bar (Persistent) -->
+    <div id="central-fab" class="fab-container">
+      <div class="color-actions">
+        <button class="color-dot" id="color-dot-1" title="Color Selective/New"></button>
+        <button class="color-dot" id="color-dot-2" title="Color Selective/New"></button>
+        <button class="color-dot" id="color-dot-3" title="Color Selective/New"></button>
+      </div>
+      <button id="add-note-btn" class="fab" title="Add Note">+</button>
+    </div>
+  </div>
+
+  <!-- Libraries -->
+  <script src="libs/sortable.min.js"></script>
+  <script src="libs/jspdf.min.js"></script>
+  <script src="libs/docx.js"></script> <!-- Note: docx.js might need special handling for UMD -->
+  <script src="sidepanel.js"></script>
+</body>
+</html>
