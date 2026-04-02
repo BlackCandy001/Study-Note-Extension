@@ -336,6 +336,8 @@ function initSortable() {
   groupSortable = new Sortable(container, {
     animation: 250,
     handle: '.group-header',
+    filter: '.delete-group, .add-note-to-group, .group-title, button', // Ignore these elements for dragging
+    preventOnFilter: false, // Allow normal mouse/touch behavior
     ghostClass: 'sortable-ghost',
     chosenClass: 'sortable-chosen',
     onEnd: (evt) => {
@@ -358,7 +360,9 @@ function initSortable() {
       dragClass: 'sortable-drag',
       fallbackClass: 'sortable-fallback',
       forceFallback: true, // Crucial for premium CSS lift effects
-      delay: 300, // Clear distinction between click and long-press
+      filter: '.delete-note, .note-content, button, [contenteditable]', // Ignore these for dragging
+      preventOnFilter: false,
+      delay: 300,
       delayOnTouchOnly: false,
       touchStartThreshold: 5,
       swapThreshold: 0.65,

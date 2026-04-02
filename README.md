@@ -14,7 +14,7 @@ Một tiện ích mở rộng khung bên (side-panel) cao cấp cho Chrome, đư
   - **TXT**: Copy văn bản thuần túy nhanh chóng.
   - **PDF**: Tài liệu chất lượng cao để in ấn.
   - **DOCX**: Tệp Microsoft Word có thể chỉnh sửa hoàn chỉnh.
-
+x
 ## 🛠️ Công nghệ sử dụng
 
 - **Cốt lõi**: HTML5, Vanilla JavaScript (ES6+), CSS3.
