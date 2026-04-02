@@ -17,6 +17,9 @@
         <h1>Study Notes</h1>
       </div>
       <div class="header-actions">
+        <button id="save-snapshot-btn" title="Save Snapshot">💾</button>
+        <button id="import-json-btn" title="Import JSON">📥</button>
+        <input type="file" id="import-json-input" accept=".json" style="display: none;">
         <button id="settings-btn" title="Settings">⚙️</button>
         <button id="add-group-btn" title="Add Group">📁+</button>
         <div class="export-dropdown">
@@ -59,6 +62,7 @@
       <main id="groups-container">
         <!-- Groups and notes will be rendered here -->
       </main>
+      <button id="clear-all-btn" class="floating-danger-btn" title="Xoá tất cả">🗑️</button>
     </div>
 
     <div id="view-settings" class="view">
@@ -100,6 +104,17 @@
                 <div class="color-preview" id="preview-3"></div>
               </div>
             </div>
+          </div>
+        </div>
+
+        <div class="settings-section">
+          <h3>Notes Library</h3>
+          <div class="item-label" style="margin-bottom: 12px;">
+            <strong>Saved Snapshots</strong>
+            <span>Archived versions of your workspace</span>
+          </div>
+          <div id="snapshots-list">
+            <!-- Snapshots will be rendered here -->
           </div>
         </div>
       </div>

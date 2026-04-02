@@ -4,6 +4,8 @@ let state = {
   customColors: ['#ff4d4f', '#52c41a', '#1890ff'], // Default Red, Green, Blue
   selectedGroupId: 'default-group',
   lastSelectedNoteId: null, // Track for coloring
+  savedSnapshots: [], // Array of {id, date, groups}
+  pendingFocusId: null, // New field for auto-focus
   groups: [
     {
       id: 'default-group',
@@ -181,6 +183,28 @@ function render() {
 
   // Re-initialize Drag & Drop
   initSortable();
+
+  // Auto-focus logic
+  if (state.pendingFocusId) {
+    // Specifically target the focusable element (input for groups, contenteditable for notes)
+    const focusEl = document.querySelector(`.group-title[data-id="${state.pendingFocusId}"], .note-content[data-id="${state.pendingFocusId}"]`);
+    if (focusEl) {
+      focusEl.focus();
+      // For contenteditable, place cursor at end
+      if (focusEl.classList.contains('note-content')) {
+        const range = document.createRange();
+        const sel = window.getSelection();
+        range.selectNodeContents(focusEl);
+        range.collapse(false);
+        sel.removeAllRanges();
+        sel.addRange(range);
+      } else if (typeof focusEl.select === 'function') {
+        // For inputs, select text
+        focusEl.select();
+      }
+    }
+    state.pendingFocusId = null; // Reset
+  }
 }
 
 // Add Note
@@ -193,6 +217,7 @@ function addNote(groupId = 'default-group', optionalColor = null) {
       color: optionalColor
     };
     group.notes.push(newNote);
+    state.pendingFocusId = newNote.id; // Mark for focus
     saveState();
     render();
   }
@@ -206,9 +231,79 @@ document.getElementById('add-group-btn').addEventListener('click', () => {
     notes: []
   };
   state.groups.push(newGroup);
+  state.selectedGroupId = newGroup.id; // Switch to the new group
+  state.pendingFocusId = newGroup.id; // Mark for focus
   saveState();
   render();
 });
+
+// Snapshots Logic
+function saveSnapshot() {
+  const newSnapshot = {
+    id: 'snap-' + Date.now(),
+    date: new Date().toLocaleString('vi-VN'),
+    groups: JSON.parse(JSON.stringify(state.groups)) // Deep clone
+  };
+  state.savedSnapshots.unshift(newSnapshot); // Add to beginning
+  saveState();
+  renderSnapshots();
+  
+  // Visual feedback
+  const btn = document.getElementById('save-snapshot-btn');
+  btn.classList.add('saved-success');
+  setTimeout(() => btn.classList.remove('saved-success'), 1000);
+}
+
+function loadSnapshot(id) {
+  const snapshot = state.savedSnapshots.find(s => s.id === id);
+  if (snapshot) {
+    state.groups = JSON.parse(JSON.stringify(snapshot.groups));
+    state.selectedGroupId = state.groups[0]?.id || 'default-group';
+    saveState();
+    render();
+    
+    // Switch to main view
+    document.getElementById('settings-btn').click();
+  }
+}
+
+function deleteSnapshot(id) {
+  state.savedSnapshots = state.savedSnapshots.filter(s => s.id !== id);
+  saveState();
+  renderSnapshots();
+}
+
+function renderSnapshots() {
+  const container = document.getElementById('snapshots-list');
+  if (!container) return;
+  
+  if (state.savedSnapshots.length === 0) {
+    container.innerHTML = '<div class="empty-state">Chưa có bản lưu nào</div>';
+    return;
+  }
+  
+  container.innerHTML = state.savedSnapshots.map(snap => `
+    <div class="snapshot-item">
+      <div class="snapshot-info">
+        <span class="snapshot-icon">📅</span>
+        <span class="snapshot-date">${snap.date}</span>
+        <span class="snapshot-count">(${snap.groups.reduce((acc, g) => acc + g.notes.length, 0)} ghi chú)</span>
+      </div>
+      <div class="snapshot-actions">
+        <button class="load-snap" data-id="${snap.id}" title="Khôi phục">↩️</button>
+        <button class="delete-snap" data-id="${snap.id}" title="Xóa bản lưu">🗑️</button>
+      </div>
+    </div>
+  `).join('');
+  
+  // Add Event Listeners
+  container.querySelectorAll('.load-snap').forEach(btn => {
+    btn.addEventListener('click', () => loadSnapshot(btn.dataset.id));
+  });
+  container.querySelectorAll('.delete-snap').forEach(btn => {
+    btn.addEventListener('click', () => deleteSnapshot(btn.dataset.id));
+  });
+}
 
 // FAB (Add Note to selected group)
 document.getElementById('add-note-btn').addEventListener('click', () => {
@@ -246,13 +341,72 @@ settingsBtn.addEventListener('click', () => {
     viewSettings.classList.add('active');
     document.body.classList.add('settings-active');
     settingsBtn.style.transform = 'rotate(90deg)';
+    renderSnapshots(); // Render library when opening settings
   }
 });
+
+document.getElementById('save-snapshot-btn').addEventListener('click', saveSnapshot);
+
+// Import JSON Logic
+const importBtn = document.getElementById('import-json-btn');
+const importInput = document.getElementById('import-json-input');
+
+if (importBtn && importInput) {
+  importBtn.addEventListener('click', () => importInput.click());
+  
+  importInput.addEventListener('change', (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    
+    const reader = new FileReader();
+    reader.onload = (event) => {
+      try {
+        const importedData = JSON.parse(event.target.result);
+        
+        // Basic Validation
+        if (!importedData.groups || !Array.isArray(importedData.groups)) {
+          throw new Error('Định dạng file không hợp lệ.');
+        }
+        
+        state.groups = importedData.groups;
+        
+        // Also import theme/colors if available in the JSON
+        if (importedData.theme) state.theme = importedData.theme;
+        if (importedData.customColors) state.customColors = importedData.customColors;
+        
+        saveState();
+        applyTheme();
+        updateFABColors();
+        render();
+        
+        // Switch to main view
+        document.getElementById('settings-btn').click();
+      } catch (err) {
+        console.error('Lỗi: ' + err.message);
+      }
+      // Reset input
+      e.target.value = '';
+    };
+    reader.readAsText(file);
+  });
+}
 
 themeToggleBtn.addEventListener('click', () => {
   state.theme = (state.theme === 'light') ? 'dark' : 'light';
   applyTheme();
   saveState();
+});
+
+// Clear All Logic
+document.getElementById('clear-all-btn').addEventListener('click', () => {
+  state.groups = [{
+    id: 'default-group-' + Date.now(),
+    title: 'General Notes',
+    notes: []
+  }];
+  state.selectedGroupId = state.groups[0].id;
+  saveState();
+  render();
 });
 
 // Custom Colors Settings

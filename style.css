@@ -95,7 +95,7 @@ button {
 body:not([data-theme="dark"]) .icon-theme::before { content: '☀️'; }
 body:not([data-theme="dark"]) .text-theme::after { content: ' Light'; }
 
-#add-group-btn, #settings-btn {
+#add-group-btn, #settings-btn, #save-snapshot-btn, #import-json-btn {
   background: transparent;
   font-size: 1.2rem;
   padding: 4px 8px;
@@ -103,6 +103,13 @@ body:not([data-theme="dark"]) .text-theme::after { content: ' Light'; }
   display: flex;
   align-items: center;
   justify-content: center;
+  transition: all 0.3s ease;
+}
+
+#save-snapshot-btn.saved-success {
+  transform: scale(1.5);
+  filter: brightness(1.5);
+  background: rgba(var(--primary-hsl), 0.2);
 }
 
 #add-group-btn:hover, #settings-btn:hover {
@@ -498,6 +505,33 @@ body.settings-active .fab-container {
   transform: scale(1.2);
 }
 
+/* Floating Clear All Button (Bottom-Left) */
+.floating-danger-btn {
+  position: fixed;
+  bottom: 30px;
+  left: 24px;
+  width: 48px;
+  height: 48px;
+  background: #ff4d4f;
+  color: white;
+  border: none;
+  border-radius: 50%;
+  font-size: 1.2rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(255, 77, 79, 0.3);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 100;
+}
+
+.floating-danger-btn:hover {
+  transform: scale(1.1) rotate(-10deg);
+  background: #ff7875;
+  box-shadow: 0 6px 16px rgba(255, 77, 79, 0.4);
+}
+
 .fab {
   width: 44px;
   height: 44px;
@@ -539,13 +573,109 @@ body.settings-active .fab-container {
   to { opacity: 0.3; }
 }
 
-.sortable-chosen {
+/* Snapshots Library Styling */
+#snapshots-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.snapshot-item {
+  background: rgba(var(--primary-hsl), 0.05);
+  border: 1px solid var(--glass-border);
+  border-radius: 12px;
+  padding: 12px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: all 0.2s ease;
+}
+
+.snapshot-item:hover {
+  background: rgba(var(--primary-hsl), 0.1);
+  transform: translateX(4px);
+}
+
+.snapshot-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.snapshot-date {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-color);
+}
+
+.snapshot-count {
+  font-size: 0.75rem;
+  opacity: 0.6;
+}
+
+.snapshot-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.snapshot-actions button {
   background: var(--input-bg);
-  box-shadow: 0 15px 45px rgba(0,0,0,0.3) !important;
-  transform: scale(1.05) rotate(2deg) !important;
-  z-index: 10000;
-  cursor: grabbing !important;
-  transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  border: 1px solid var(--glass-border);
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+}
+
+.snapshot-actions button:hover {
+  background: white;
+  transform: scale(1.1);
+  box-shadow: var(--shadow);
+}
+
+.snapshot-actions .delete-snap:hover {
+  background: #fff1f0;
+  border-color: #ffccc7;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 24px;
+  opacity: 0.5;
+  font-size: 0.9rem;
+  font-style: italic;
+}
+
+/* Clear All Button */
+.danger-btn {
+  background: #fff1f0 !important;
+  color: #ff4d4f !important;
+  border: 1px solid #ffa39e !important;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.danger-btn:hover {
+  background: #ff4d4f !important;
+  color: white !important;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(255, 77, 79, 0.2);
+}
+
+/* Import Section Styling (No longer needed in card form) */
+#import-json-btn:hover {
+  background: rgba(var(--primary-hsl), 0.1);
+  transform: scale(1.1);
 }
 
 .sortable-fallback {
