@@ -636,11 +636,79 @@ document.getElementById('export-docx').addEventListener('click', () => {
   const doc = new Document({
     sections: sections
   });
-
   Packer.toBlob(doc).then(blob => {
     downloadBlob(blob, 'study-notes.docx');
     exportDropdown.classList.remove('active');
   });
+});
+
+// Global Keyboard Shortcuts (Ctrl + . for Note, Ctrl + , for Group)
+window.addEventListener('keydown', (e) => {
+  if (e.ctrlKey && e.key === '.') {
+    e.preventDefault();
+    const btn = document.getElementById('add-note-btn');
+    if (btn) btn.click();
+  }
+  if (e.ctrlKey && e.key === ',') {
+    e.preventDefault();
+    const btn = document.getElementById('add-group-btn');
+    if (btn) btn.click();
+  }
+
+  // Note Navigation (Up/Down Arrows)
+  const allNotes = Array.from(document.querySelectorAll('.note-content'));
+  const currentIndex = allNotes.indexOf(document.activeElement);
+
+  // Helper to highlight active note and update group selection
+  const highlightNote = (noteContentEl) => {
+    document.querySelectorAll('.note.active-selection').forEach(el => el.classList.remove('active-selection'));
+    document.querySelectorAll('.group.selected').forEach(el => el.classList.remove('selected'));
+    
+    if (noteContentEl) {
+      const noteParent = noteContentEl.closest('.note');
+      const groupParent = noteContentEl.closest('.group');
+      
+      if (noteParent) noteParent.classList.add('active-selection');
+      if (groupParent) {
+        groupParent.classList.add('selected');
+        const groupId = groupParent.getAttribute('data-id') || groupParent.querySelector('.notes-list').getAttribute('data-group-id');
+        state.selectedGroupId = groupId;
+        saveState();
+      }
+    }
+  };
+
+  if (e.key === 'ArrowUp') {
+    if (currentIndex > 0) {
+      e.preventDefault();
+      const prevNote = allNotes[currentIndex - 1];
+      prevNote.focus();
+      highlightNote(prevNote);
+      // Move cursor to end
+      const range = document.createRange();
+      const sel = window.getSelection();
+      range.selectNodeContents(prevNote);
+      range.collapse(false);
+      sel.removeAllRanges();
+      sel.addRange(range);
+    }
+  } else if (e.key === 'ArrowDown') {
+    if (currentIndex < allNotes.length - 1) {
+      e.preventDefault();
+      const targetNote = (currentIndex === -1) ? allNotes[0] : allNotes[currentIndex + 1];
+      if (targetNote) {
+        targetNote.focus();
+        highlightNote(targetNote);
+        // Move cursor to end
+        const range = document.createRange();
+        const sel = window.getSelection();
+        range.selectNodeContents(targetNote);
+        range.collapse(false);
+        sel.removeAllRanges();
+        sel.addRange(range);
+      }
+    }
+  }
 });
 
 function downloadBlob(blob, filename) {

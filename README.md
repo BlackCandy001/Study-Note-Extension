@@ -1,4 +1,4 @@
-# 📝 Study Note Sidebar (v1.0.6)
+# 📝 Study Note Sidebar (v1.0.7)
 
 **Study Note Sidebar** là một tiện ích mở rộng (Extension) cao cấp trên trình duyệt Chrome, được thiết kế với phong cách **Glassmorphism** hiện đại. Công cụ giúp bạn ghi chú nhanh, tổ chức kiến thức theo nhóm và quản lý dữ liệu học tập một cách trực quan, mượt mà.
 
@@ -41,6 +41,9 @@
 ## ⌨️ Phím tắt & Thao tác nhanh
 
 - **`Ctrl + Space`**: Mở nhanh thanh Side Panel từ bất kỳ trang web nào (có thể tùy chỉnh tại `chrome://extensions/shortcuts`).
+- **`Ctrl + .`**: Tạo nhanh một Ghi chú mới (khi đang mở Side Panel).
+- **`Ctrl + ,`**: Tạo nhanh một Nhóm mới (khi đang mở Side Panel).
+- **`Mũi tên Lên/Xuống`**: Di chuyển tiêu điểm giữa các ghi chú để chỉnh sửa nhanh.
 - **Nút `+` trong Nhóm**: Thêm ghi chú mới vào nhóm đó.
 - **Nút `📁+` trên Header**: Thêm một nhóm mới và tự động kích hoạt nhóm đó.
 
@@ -68,5 +71,5 @@
 
 ## 📄 Giấy phép & Liên hệ
 
-- **Phiên bản**: 1.0.6
+- **Phiên bản**: 1.0.7
 - **Tác giả**: [Black Candy 🍫]

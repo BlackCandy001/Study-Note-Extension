@@ -552,12 +552,29 @@ body.settings-active .fab-container {
   background: hsl(var(--accent-hsl));
 }
 
-/* Selected Note State */
+/* Active Note Selection Effect */
 .note.active-selection {
-  border: 2px solid hsl(var(--primary-hsl));
-  transform: scale(1.02);
-  box-shadow: 0 8px 24px rgba(var(--primary-hsl), 0.1);
-  z-index: 5;
+  border: 2px solid hsl(var(--primary-hsl)) !important;
+  transform: scale(1.03) translateX(4px);
+  background: rgba(var(--primary-hsl), 0.08) !important;
+  box-shadow: 0 12px 32px rgba(var(--primary-hsl), 0.15);
+  z-index: 10;
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.note.active-selection::before {
+  content: "➡️";
+  position: absolute;
+  left: -24px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 1rem;
+  animation: arrowPulse 0.8s infinite alternate;
+}
+
+@keyframes arrowPulse {
+  from { transform: translateY(-50%) translateX(0); }
+  to { transform: translateY(-50%) translateX(5px); }
 }
 
 .sortable-ghost {
